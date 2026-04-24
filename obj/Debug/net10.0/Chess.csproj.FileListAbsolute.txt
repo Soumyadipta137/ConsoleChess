@@ -1,0 +1,14 @@
+E:\Programming\C# Programming\Programs\Chess\bin\Debug\net10.0\Chess.exe
+E:\Programming\C# Programming\Programs\Chess\bin\Debug\net10.0\Chess.deps.json
+E:\Programming\C# Programming\Programs\Chess\bin\Debug\net10.0\Chess.runtimeconfig.json
+E:\Programming\C# Programming\Programs\Chess\bin\Debug\net10.0\Chess.dll
+E:\Programming\C# Programming\Programs\Chess\bin\Debug\net10.0\Chess.pdb
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\Chess.GeneratedMSBuildEditorConfig.editorconfig
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\Chess.AssemblyInfoInputs.cache
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\Chess.AssemblyInfo.cs
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\Chess.csproj.CoreCompileInputs.cache
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\Chess.dll
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\refint\Chess.dll
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\Chess.pdb
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\Chess.genruntimeconfig.cache
+E:\Programming\C# Programming\Programs\Chess\obj\Debug\net10.0\ref\Chess.dll
