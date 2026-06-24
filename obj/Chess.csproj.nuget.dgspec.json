@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "e:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj": {}
+    "E:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj": {}
   },
   "projects": {
-    "e:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj": {
+    "E:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "e:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj",
+        "projectUniqueName": "E:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj",
         "projectName": "Chess",
-        "projectPath": "e:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj",
+        "projectPath": "E:\\Programming\\C# Programming\\Programs\\Chess\\Chess.csproj",
         "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
-        "outputPath": "e:\\Programming\\C# Programming\\Programs\\Chess\\obj\\",
+        "outputPath": "E:\\Programming\\C# Programming\\Programs\\Chess\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\USER\\AppData\\Roaming\\NuGet\\NuGet.Config"
