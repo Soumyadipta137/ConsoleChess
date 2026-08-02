@@ -1,3 +1,5 @@
+//Board.cs
+
 // I use board[x,y] so its fine as long as you dont initialize a whole board at once using nested 
 // array then the layout is flipped as internally its[row,col]
 

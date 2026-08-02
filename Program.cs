@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿//Program.cs
+using System.Diagnostics;
 using System.Text;
 
 class GameLoop

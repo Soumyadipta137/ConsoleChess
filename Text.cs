@@ -1,3 +1,4 @@
+//Text.cs
 using System.Diagnostics;
 
 public class ColourText

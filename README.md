@@ -1,93 +1,73 @@
 # ♟ Console Chess
 
-A terminal-based chess game written in **C#** featuring a fully custom ANSI-rendered user interface, animated console graphics, object-oriented chess piece architecture, move validation, timers, scoring, and capture tracking.
+A terminal-based chess game developed in **C#** with a custom ANSI rendering system, object-oriented game architecture, and Unicode-based graphics.
 
-Unlike typical console applications, the project focuses on creating a polished game-like experience entirely inside the terminal without using any external graphics library.
+The project was built to explore object-oriented design, game architecture, and terminal rendering without relying on external graphics libraries or game engines. The entire interface—including the board, animations, highlighting, timers, and captured pieces—is rendered directly inside the console using ANSI escape sequences.
 
 ---
 
-## Features
+## Preview
+
+<table>
+<tr>
+<td align="center">
+<b>Gameplay</b><br><br>
+<img src="readmeImages/running.png" width="100%">
+</td>
+
+<td align="center">
+<b>Winner Screen</b><br><br>
+<img src="readmeImages/win.png" width="100%">
+</td>
+</tr>
+</table>
+
+---
+
+# Features
+
+### Gameplay
+
+- Standard 8×8 chess board
+- Turn-based gameplay
+- Individual movement rules for all chess pieces
+- Piece capturing
+- Path obstruction validation
+- Pawn first-move logic
+- Material score tracking
+- Player timers
+- Win detection by king capture
 
 ### User Interface
 
-- Unicode chess piece rendering
-- ANSI true-color (24-bit RGB) console graphics
-- Animated chromatic borders
-- Animated title
-- Keyboard controlled cursor
+- Unicode chess pieces
+- ANSI true-color (24-bit RGB) rendering
+- Animated borders and title
+- Cursor-based board navigation
 - Piece selection highlighting
-- Player timers
-- Material score display
 - Captured piece display
 - Winner screen
-- Responsive redraw system
-
-### Chess Gameplay
-
-Implemented:
-
-- Standard 8×8 chess board
-- White and Black turns
-- Piece movement
-- Piece capturing
-- Path obstruction detection
-- Pawn first move
-- Material scoring
-- Win detection by king capture
-
-Supported Pieces
-
-- Pawn
-- Knight
-- Bishop
-- Rook
-- Queen
-- King
 
 ---
 
-## Project Structure
+# Design
 
-```
-Manager
-│
-├── GameLoop
-│   ├── Input
-│   ├── Rendering
-│   ├── Timers
-│   └── UI Updates
-│
-├── ChessBoard
-│   ├── Board State
-│   ├── Movement
-│   ├── Captures
-│   ├── Turn Management
-│   └── Score Calculation
-│
-├── Piece
-│   ├── Pawn
-│   ├── Knight
-│   ├── Bishop
-│   ├── Rook
-│   ├── Queen
-│   └── King
-│
-└── ColourText
-    ├── ANSI Rendering
-    ├── Animated Borders
-    ├── Gradient Animation
-    └── Box Drawing
-```
+The project is divided into four primary components.
+
+| Component | Responsibility |
+|----------|----------------|
+| **GameLoop** | Input handling, frame updates, timers and rendering |
+| **ChessBoard** | Board state, move validation, captures and turn management |
+| **Piece** | Piece hierarchy implementing movement behaviour through polymorphism |
+| **ColourText** | Reusable ANSI rendering utility for terminal graphics |
+
+This separation keeps rendering independent from gameplay logic and allows each component to focus on a single responsibility.
 
 ---
 
-## Design Highlights
+# Object-Oriented Piece System
 
-### Object-Oriented Piece System
-
-Every chess piece inherits from a common `Piece` base class.
-
-Each piece overrides its own movement behaviour through polymorphism.
+Each chess piece inherits from a common `Piece` base class and overrides only the behaviour unique to that piece.
 
 ```csharp
 virtual bool IsMovable(...)
@@ -95,148 +75,123 @@ virtual bool IsCapturable(...)
 virtual List<Position> PathBoxes(...)
 ```
 
-This keeps movement logic encapsulated inside the corresponding piece class.
+Movement rules remain encapsulated within the corresponding piece class instead of being implemented through large conditional blocks.
+
+Sliding pieces (Queen, Bishop and Rook) additionally perform path validation to ensure intermediate squares are unoccupied before completing a move.
 
 ---
 
-### Custom Console Rendering Engine
+# ColourText Rendering Utility
 
-The project includes a reusable ANSI rendering utility capable of
+The project includes a reusable rendering component named **ColourText**, developed independently from the chess logic.
 
-- RGB foreground/background colours
+It provides:
+
+- ANSI RGB foreground and background colours
+- Cursor positioning
 - Animated colour interpolation
-- Text positioning
-- Rectangle border generation
+- Generic border generation
 - Time-based colour animation
+- Text alignment utilities
 
-No external graphics library is used.
-
----
-
-### Board Representation
-
-The chess board is represented using
-
-```csharp
-Piece[,] board
-```
-
-with the coordinate convention
-
-```
-board[x, y]
-```
-
-where
-
-```
-(0,0)
-```
-
-represents the top-left square.
+Although created for this project, the component is generic enough to be reused in other terminal-based applications.
 
 ---
 
-### Movement Validation
-
-Move validation is separated into two stages:
-
-1. Piece-specific movement rules
-2. Path obstruction checking
-
-This allows reusable movement logic across all sliding pieces.
-
----
-
-## Technologies Used
+# Technologies
 
 - C#
 - .NET
 - ANSI Escape Sequences
 - Unicode Chess Symbols
 
-No third-party libraries were used.
+No third-party graphics libraries or game engines are used.
 
 ---
 
-## Controls
+# Controls
 
 | Key | Action |
 |------|--------|
-| W | Move Cursor Up |
-| A | Move Cursor Left |
-| S | Move Cursor Down |
-| D | Move Cursor Right |
-| Space | Select / Move Piece |
-| Esc | Exit |
+| **W** | Move cursor up |
+| **A** | Move cursor left |
+| **S** | Move cursor down |
+| **D** | Move cursor right |
+| **Space** | Select / Move piece |
+| **Esc** | Exit |
 
 ---
 
-## Current Limitations
+# Running
 
-The project currently does **not** implement
+Clone the repository and run using the .NET CLI.
+
+```bash
+dotnet run
+```
+
+To generate a standalone executable:
+
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true
+```
+
+> **Note**
+>
+> Unicode chess symbols are rendered differently by different terminal applications and fonts. The project was primarily developed and tested in the **VS Code Integrated Terminal**, where the intended appearance is preserved.
+
+---
+
+# Current Limitations
+
+The project currently focuses on implementing the core gameplay architecture rather than every official chess rule.
+
+The following features are not yet implemented:
 
 - Check detection
-- Checkmate rules
+- Checkmate
 - Castling
 - En passant
 - Pawn promotion
 - Draw conditions
-- Chess AI
-- Multiplayer networking
-
-The project currently ends when a king is captured.
-
----
-
-## What I Learned
-
-This project was primarily built as a learning exercise in C# and object-oriented programming.
-
-Topics explored include
-
-- Object-oriented design
-- Inheritance
-- Polymorphism
-- Virtual methods
-- Generic collections
-- Lambda expressions
-- Pattern matching
-- Switch expressions
-- Console rendering
-- ANSI escape sequences
-- Game loops
-- Stopwatch timing
-- Keyboard input handling
-- Basic game architecture
-
----
-
-## Future Improvements
-
-Possible future additions include
-
-- Complete chess rule enforcement
-- Checkmate detection
-- Move history
-- Save/Load game
-- PGN export
 - AI opponent
-- Minimax with Alpha-Beta pruning
+- Multiplayer
+
+---
+
+# Future Improvements
+
+Potential additions include:
+
+- Complete FIDE rule enforcement
+- Checkmate detection
+- Minimax AI with Alpha-Beta pruning
+- Move history
+- Undo / Redo
+- Save & Load support
+- PGN export
 - FEN import/export
-- Board customization
-- Undo/Redo support
+- Board themes
 
 ---
 
-## Screenshots
+# Repository Structure
 
-*(Add screenshots here)*
+```
+ConsoleChess
+│
+├── Program.cs
+├── Board.cs
+├── Piece.cs
+├── Text.cs
+├── README.md
+└── screenshots/
+```
 
 ---
 
-## Author
+# Author
 
 **Soumyadipta**
 
-Built as a personal project to explore console rendering, game architecture, and object-oriented programming in C#.
+Built as a personal project to explore object-oriented programming, console rendering, and game architecture in C#.

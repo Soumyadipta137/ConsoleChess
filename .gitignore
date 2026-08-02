@@ -1,0 +1,10 @@
+@"
+bin/
+obj/
+
+forMe.txt
+
+*.user
+*.suo
+.vs/
+"@ | Out-File .gitignore -Encoding utf8
